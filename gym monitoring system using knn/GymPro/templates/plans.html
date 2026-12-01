@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Membership plans{% endblock %}{% block heading %}Membership plans{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">PRICING & PACKAGES</p><h1>Membership plans</h1><p class="muted">Available packages configured for your gym.</p></div></div>
+<div class="plan-grid">{% for p in plans %}<article class="plan-card"><div class="plan-symbol">◇</div><h3>{{ p.name }}</h3><strong>{{ p.price|currency }}</strong><p class="muted">{{ p.duration_days }} days of membership</p><div class="plan-bottom"><span>{{ p.member_count }} enrolled</span><span class="status active">Available</span></div><p class="plan-desc">{{ p.description }}</p></article>{% endfor %}</div>
+{% endblock %}

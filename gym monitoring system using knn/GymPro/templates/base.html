@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}GymPro{% endblock %} | GymPro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin') %}
+<aside class="sidebar">
+  <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">G</span><span>GYM<span class="accent">PRO</span><small>FITNESS MANAGEMENT</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <a class="nav-link {% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">▦ <span>Overview</span></a>
+  <a class="nav-link {% if request.endpoint in ['members','add_member','edit_member'] %}active{% endif %}" href="{{ url_for('members') }}">♙ <span>Members</span></a>
+  <a class="nav-link {% if request.endpoint=='attendance' %}active{% endif %}" href="{{ url_for('attendance') }}">◷ <span>Attendance</span></a>
+  <a class="nav-link {% if request.endpoint=='payments' %}active{% endif %}" href="{{ url_for('payments') }}">₹ <span>Payments</span></a>
+  <div class="nav-label">MANAGEMENT</div>
+  <a class="nav-link {% if request.endpoint=='plans' %}active{% endif %}" href="{{ url_for('plans') }}">◇ <span>Membership plans</span></a>
+  <a class="nav-link {% if request.endpoint=='trainers' %}active{% endif %}" href="{{ url_for('trainers') }}">♧ <span>Trainers</span></a>
+  <a class="nav-link {% if request.endpoint=='reports' %}active{% endif %}" href="{{ url_for('reports') }}">▤ <span>Reports</span></a>
+  <div class="sidebar-bottom"><div class="admin-chip"><div class="avatar">A</div><div><b>Administrator</b><small>GymPro Admin</small></div></div><a class="logout" href="{{ url_for('logout') }}">↪ Sign out</a></div>
+</aside>
+{% endif %}
+<main class="{% if session.get('admin') %}main{% else %}login-main{% endif %}">
+  {% if session.get('admin') %}
+  <header class="topbar"><div><span class="eyebrow">FITNESS MANAGEMENT</span><h2>{% block heading %}Overview{% endblock %}</h2></div><div class="top-right"><span class="today-pill">● SYSTEM ONLINE</span><span class="date-text">{{ today }}</span></div></header>
+  {% endif %}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+  <footer>GYMPRO MANAGEMENT SUITE <span>•</span> LOCAL EDITION</footer>
+</main>
+</body>
+</html>

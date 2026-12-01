@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Attendance{% endblock %}{% block heading %}Attendance{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">DAILY CHECK-IN</p><h1>Attendance</h1><p class="muted">Record and review member visits.</p></div><div class="mini-metric"><strong>{{ today_count }}</strong><span>CHECK-INS TODAY</span></div></div>
+<section class="panel"><div class="panel-head"><div><h3>Mark attendance</h3><p class="muted">Only active members are listed.</p></div></div>
+<form method="post" class="toolbar"><select name="member_id" required><option value="">Select a member</option>{% for m in active %}<option value="{{ m.id }}">{{ m.name }} — {{ m.phone }}</option>{% endfor %}</select><button class="btn primary">＋ Mark present</button></form></section>
+<section class="panel section-gap"><div class="panel-head"><div><h3>Recent check-ins</h3><p class="muted">Latest 100 attendance records</p></div></div><div class="table-wrap"><table><thead><tr><th>MEMBER</th><th>PHONE</th><th>DATE</th><th>CHECK-IN TIME</th></tr></thead><tbody>{% for r in rows %}<tr><td><b>{{ r.name }}</b></td><td>{{ r.phone }}</td><td>{{ r.attendance_date }}</td><td>{{ r.check_in }}</td></tr>{% else %}<tr><td colspan="4" class="empty">No attendance records yet.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

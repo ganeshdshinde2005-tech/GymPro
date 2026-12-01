@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Trainers{% endblock %}{% block heading %}Trainer directory{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">YOUR FITNESS TEAM</p><h1>Trainers</h1><p class="muted">Trainer profiles included in the demonstration dataset.</p></div></div>
+<div class="trainer-grid">{% for t in trainers %}<article class="trainer-card"><div class="trainer-avatar">{{ t.name[0] }}</div><h3>{{ t.name }}</h3><span class="trainer-specialty">{{ t.specialty }}</span><p>{{ t.phone }}</p><small>{{ t.email }}</small></article>{% endfor %}</div>
+{% endblock %}

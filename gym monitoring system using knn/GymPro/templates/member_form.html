@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if member else 'Add' }} member{% endblock %}{% block heading %}{{ 'Edit member' if member else 'Add a member' }}{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">MEMBER DIRECTORY</p><h1>{{ 'Update member details' if member else 'New member registration' }}</h1><p class="muted">Enter accurate contact and membership information.</p></div><a class="btn secondary" href="{{ url_for('members') }}">← Back to members</a></div>
+<section class="panel form-panel"><form method="post" class="form-grid">
+<label>Full name *<input name="name" value="{{ member.name if member else '' }}" required placeholder="e.g. Alex Morgan"></label>
+<label>Phone number *<input name="phone" value="{{ member.phone if member else '' }}" required placeholder="10-digit mobile number"></label>
+<label>Email address<input type="email" name="email" value="{{ member.email if member else '' }}" placeholder="name@example.com"></label>
+<label>Gender<select name="gender"><option value="">Select</option>{% for g in ['Male','Female','Other'] %}<option {% if member and member.gender==g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></label>
+<label>Membership plan *<select name="plan_id" required>{% for p in plans %}<option value="{{ p.id }}" {% if member and member.plan_id==p.id %}selected{% endif %}>{{ p.name }} — {{ p.price|currency }}</option>{% endfor %}</select></label>
+<label>Joining date<input type="date" name="join_date" value="{{ member.join_date if member else today }}" required></label>
+<label class="wide">Notes<textarea name="notes" rows="3" placeholder="Optional notes">{{ member.notes if member else '' }}</textarea></label>
+<div class="wide form-actions"><button class="btn primary">{{ 'Save changes' if member else 'Register member' }}</button><a class="btn secondary" href="{{ url_for('members') }}">Cancel</a></div>
+</form></section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block content %}
+<div class="login-card">
+  <div class="brand login-brand"><span class="brand-mark">G</span><span>GYM<span class="accent">PRO</span><small>FITNESS MANAGEMENT</small></span></div>
+  <p class="eyebrow">ADMINISTRATOR ACCESS</p><h1>Welcome back.</h1><p class="muted">Sign in to manage your fitness facility.</p>
+  <form method="post" class="form-stack">
+    <label>Username</label><input name="username" placeholder="Enter username" required>
+    <label>Password</label><input type="password" name="password" placeholder="Enter password" required>
+    <button class="btn primary full">Sign in to dashboard →</button>
+  </form>
+  <div class="login-hint">Demo login: <b>admin</b> / <b>gym123</b></div>
+</div>
+{% endblock %}

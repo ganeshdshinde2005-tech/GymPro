@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}{% block heading %}Reports & insights{% endblock %}
+{% block content %}
+<div class="page-intro"><div><p class="eyebrow">BUSINESS SNAPSHOT</p><h1>Reports</h1><p class="muted">A quick summary of recorded revenue and membership distribution.</p></div></div>
+<div class="content-grid">
+<section class="panel"><div class="panel-head"><div><h3>Monthly revenue</h3><p class="muted">Based on saved payment entries</p></div></div><div class="table-wrap"><table><thead><tr><th>MONTH</th><th>REVENUE</th></tr></thead><tbody>{% for r in monthly %}<tr><td>{{ r.month }}</td><td><b>{{ r.revenue|currency }}</b></td></tr>{% else %}<tr><td colspan="2" class="empty">No revenue data yet.</td></tr>{% endfor %}</tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Plan distribution</h3><p class="muted">Members by membership plan</p></div></div>{% for p in plan_stats %}<div class="distribution-row"><span>{{ p.name }}</span><b>{{ p.total }}</b></div>{% else %}<p class="empty">No plan data.</p>{% endfor %}</section>
+</div>
+{% endblock %}
